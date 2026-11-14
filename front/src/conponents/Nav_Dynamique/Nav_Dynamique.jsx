@@ -2,10 +2,14 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { API_URL } from "../../config";
 
-export default function Nav_Dynamique({ mode = "site", scrollTo }) {
+export default function Nav_Dynamique({
+  mode = "site",
+  scrollTo,
+  afficherBuches = false,
+}) {
   const [gourmandisesActives, setGourmandisesActives] = useState(false);
   const [italiennesActives, setItaliennesActives] = useState(false);
-const [granitesActifs, setGranitesActifs] = useState(false);
+  const [granitesActifs, setGranitesActifs] = useState(false);
 
   useEffect(() => {
     const verifierGourmandises = async () => {
@@ -19,7 +23,7 @@ const [granitesActifs, setGranitesActifs] = useState(false);
         const data = await res.json();
 
         const actif = data.some(
-          (gourmandise) => Number(gourmandise.actif) === 1
+          (gourmandise) => Number(gourmandise.actif) === 1,
         );
 
         setGourmandisesActives(actif);
@@ -36,50 +40,44 @@ const [granitesActifs, setGranitesActifs] = useState(false);
     return () => clearInterval(interval);
   }, []);
 
- useEffect(() => {
-  const verifierProduitsSaison = async () => {
-    try {
-      const [resItaliennes, resGranites] = await Promise.all([
-        fetch(`${API_URL}/api/italiennes`),
-        fetch(`${API_URL}/api/granites`),
-      ]);
+  useEffect(() => {
+    const verifierProduitsSaison = async () => {
+      try {
+        const [resItaliennes, resGranites] = await Promise.all([
+          fetch(`${API_URL}/api/italiennes`),
+          fetch(`${API_URL}/api/granites`),
+        ]);
 
-      if (!resItaliennes.ok || !resGranites.ok) {
-        throw new Error("Erreur serveur");
+        if (!resItaliennes.ok || !resGranites.ok) {
+          throw new Error("Erreur serveur");
+        }
+
+        const italiennes = await resItaliennes.json();
+        const granites = await resGranites.json();
+
+        const italiennesActivesTrouvees = italiennes.some(
+          (italienne) => Number(italienne.actif) === 1,
+        );
+
+        const granitesActifsTrouves = granites.some(
+          (granite) => Number(granite.actif) === 1,
+        );
+
+        setItaliennesActives(italiennesActivesTrouvees);
+        setGranitesActifs(granitesActifsTrouves);
+      } catch (error) {
+        console.error("Erreur vérification produits de saison :", error);
+        setItaliennesActives(false);
+        setGranitesActifs(false);
       }
+    };
 
-      const italiennes = await resItaliennes.json();
-      const granites = await resGranites.json();
+    verifierProduitsSaison();
 
-const italiennesActivesTrouvees = italiennes.some(
-  (italienne) => Number(italienne.actif) === 1
-);
-      
+    const interval = setInterval(verifierProduitsSaison, 65000);
 
-      const granitesActifsTrouves = granites.some(
-        (granite) => Number(granite.actif) === 1
-      );
-
-      setItaliennesActives(italiennesActivesTrouvees);
-      setGranitesActifs(granitesActifsTrouves);
-    } catch (error) {
-      console.error(
-        "Erreur vérification produits de saison :",
-        error
-      );
-
-      setItaliennesActives(false);
-      setGranitesActifs(false);
-    }
-  };
-
-  verifierProduitsSaison();
-
-  const interval = setInterval(verifierProduitsSaison, 65000);
-
-  return () => clearInterval(interval);
-}, []);
-
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <>
@@ -113,6 +111,18 @@ const italiennesActivesTrouvees = italiennes.some(
             Nos Parfums
           </a>
 
+          {afficherBuches && (
+            <a
+              href="#conteneur-buche"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("conteneur-buche");
+              }}
+            >
+              Nos Bûches
+            </a>
+          )}
+
           {gourmandisesActives && (
             <a
               href="#section-gourmandises"
@@ -126,40 +136,41 @@ const italiennesActivesTrouvees = italiennes.some(
           )}
 
           {italiennesActives && granitesActifs && (
-  <a
-    href="#section-supplements-saison"
-    onClick={(e) => {
-      e.preventDefault();
-      scrollTo("section-supplements-saison");
-    }}
-  >
-    Au fil des saisons
-  </a>
-)}
+            <a
+              href="#section-supplements-saison"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("section-supplements-saison");
+              }}
+            >
+              Au fil des saisons
+            </a>
+          )}
 
-{italiennesActives && !granitesActifs && (
-  <a
-    href="#section-supplements-saison"
-    onClick={(e) => {
-      e.preventDefault();
-      scrollTo("section-supplements-saison");
-    }}
-  >
-    Italiennes
-  </a>
-)}
+          {italiennesActives && !granitesActifs && (
+            <a
+              href="#section-supplements-saison"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("section-supplements-saison");
+              }}
+            >
+              Italiennes
+            </a>
+          )}
 
-{!italiennesActives && granitesActifs && (
-  <a
-    href="#section-supplements-saison"
-    onClick={(e) => {
-      e.preventDefault();
-      scrollTo("section-supplements-saison");
-    }}
-  >
-    Granités
-  </a>
-)}
+          {!italiennesActives && granitesActifs && (
+            <a
+              href="#section-supplements-saison"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo("section-supplements-saison");
+              }}
+            >
+              Granités
+            </a>
+          )}
+
           <a
             href="#section-boissons"
             onClick={(e) => {

@@ -1,0 +1,55 @@
+.buches-generique {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--color-text-quaternary);
+  margin-top: 20px;
+
+  .buche {
+    flex: 1 1 200px;
+    text-align: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .buche-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .buche-commandes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+
+  .buche-indisponible {
+    color: red;
+    font-weight: bold;
+  }
+
+  &.visiteur {
+    .buche-photo-conteneur {
+      position: relative;
+      overflow: hidden;
+
+      .buche-indisponible {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 1;
+        width: 140%;
+        margin: 0;
+        padding: 0.45rem 0;
+        transform: translate(-50%, -50%) rotate(-30deg);
+        background-color: rgba(140, 20, 20, 0.9);
+        color: white;
+        text-align: center;
+        pointer-events: none;
+      }
+    }
+  }
+}

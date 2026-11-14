@@ -6,6 +6,7 @@ import Conteneur_Admin_Gourmandises from "../conponents/Conteneur_Admin_Gourmand
 import Conteneur_Admin_Boissons from "../conponents/Conteneur_Admin_Boissons/Conteneur_Admin_Boissons";
 import Conteneur_Admin_Italiennes from "../conponents/Conteneur_Admin_Italiennes/Conteneur_Admin_Italiennes";
 import Conteneur_Admin_Granites from "../conponents/Conteneur_Admin_Granites/Conteneur_Admin_Granites";
+import Conteneur_Admin_Buches from "../conponents/Conteneur_Admin_Buches/Conteneur_Admin_Buches";
 
 export default function Page_admin() {
   const navigate = useNavigate();
@@ -22,6 +23,7 @@ export default function Page_admin() {
     <div>
       <Header mode="admin" />
       <Conteneur_Admin_Glaces />
+      <Conteneur_Admin_Buches />
       <Conteneur_Admin_Italiennes />
       <Conteneur_Admin_Granites />
       <Conteneur_Admin_Gourmandises />

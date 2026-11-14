@@ -12,6 +12,7 @@ const connexionRoutes = require("./routes/connexion");
 const allergenesTVRoutes = require("./routes/allergenesTV");
 const TVAnglais = require("./routes/TVAnglais");
 const statutBoutiqueRoutes = require("./routes/statutBoutique");
+const buchesRoutes = require("./routes/buches");
 
 
 const app = express();
@@ -29,6 +30,7 @@ app.use("/api/connexion", connexionRoutes);
 app.use("/api/allergenes", allergenesTVRoutes);
 app.use("/api/tv-anglais", TVAnglais);
 app.use("/api/statut-boutique", statutBoutiqueRoutes);
+app.use("/api/buches", buchesRoutes);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Serveur démarré sur le port ${PORT}`);

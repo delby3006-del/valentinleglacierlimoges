@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { FaLock } from "react-icons/fa";
 import Nav_Dynamique from "../Nav_Dynamique/Nav_Dynamique.jsx";
 
-export default function Header({ mode = "site" }) {
+export default function Header({ mode = "site", afficherBuches = false }) {
   const scrollTo = (id) => {
     const section = document.getElementById(id);
     section?.scrollIntoView({ behavior: "smooth" });
@@ -35,7 +35,11 @@ export default function Header({ mode = "site" }) {
         </div>
 
         <nav className="nav" aria-label="Navigation principale">
-          <Nav_Dynamique mode={mode} scrollTo={scrollTo} />
+         <Nav_Dynamique
+  mode={mode}
+  scrollTo={scrollTo}
+  afficherBuches={afficherBuches}
+/>
 
           <p>
             <img

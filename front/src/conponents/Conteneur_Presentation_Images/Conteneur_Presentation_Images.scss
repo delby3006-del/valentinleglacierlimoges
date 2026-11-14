@@ -14,8 +14,14 @@ $tablette: 1024px;
     flex-shrink: 0;
     z-index: 1;
 
-    background: linear-gradient(135deg, #4e2d10 0%, #6b3d16 50%, #8b5a2b 100%);
+    background: linear-gradient(
+      135deg,
+      #4e2d10 0%,
+      #6b3d16 50%,
+      #8b5a2b 100%
+    );
 
+    // Premier cercle décoratif
     .deuxieme-font-image-glace {
       position: absolute;
       width: 72%;
@@ -24,6 +30,7 @@ $tablette: 1024px;
       background: rgba(255, 255, 255, 0.06);
     }
 
+    // Deuxième cercle décoratif
     .troisieme-font-image-glace {
       position: absolute;
       width: 56%;
@@ -32,6 +39,7 @@ $tablette: 1024px;
       background: rgba(255, 255, 255, 0.04);
     }
 
+    // Image du cornet de glace
     .image-presentation {
       width: clamp(210px, 25vw, 130px);
       height: auto;
@@ -40,8 +48,111 @@ $tablette: 1024px;
       filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.35));
       animation: glaceFloat 5s ease-in-out infinite;
     }
+
+    // ==========================================
+    // CONTENEUR DU CUBE 3D
+    // ==========================================
+
+    .carrousel-buches-3d {
+      width: 55%;
+      max-width: 550px;
+      aspect-ratio: 1 / 1;
+      perspective: 1000px;
+      position: relative;
+      z-index: 2;
+    }
+
+    // ==========================================
+    // CUBE
+    // ==========================================
+
+    .cube-buches {
+      width: 100%;
+      height: 100%;
+      position: relative;
+
+      transform-style: preserve-3d;
+
+      transition: transform 1.2s ease-in-out;
+    }
+
+    // ==========================================
+    // FACES DU CUBE
+    // ==========================================
+
+    .cube-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    // Face avant
+    .cube-face-0 {
+      transform: rotateY(0deg) translateZ(200px);
+    }
+
+    // Face droite
+    .cube-face-1 {
+      transform: rotateY(90deg) translateZ(200px);
+    }
+
+    // Face arrière
+    .cube-face-2 {
+      transform: rotateY(180deg) translateZ(200px);
+    }
+
+    // Face gauche
+    .cube-face-3 {
+      transform: rotateY(270deg) translateZ(200px);
+    }
+
+    // ==========================================
+    // PHOTOGRAPHIES DES BUCHES
+    // ==========================================
+
+    .image-buche-carrousel {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+
+      border-radius: 65%;
+
+      -webkit-mask-image: radial-gradient(
+        ellipse closest-side at center,
+        black 35%,
+        rgb(0 0 0 / 95%) 50%,
+        rgb(0 0 0 / 70%) 65%,
+        rgb(0 0 0 / 30%) 85%,
+        transparent 100%
+      );
+
+      mask-image: radial-gradient(
+        ellipse closest-side at center,
+        black 35%,
+        rgb(0 0 0 / 95%) 50%,
+        rgb(0 0 0 / 70%) 65%,
+        rgb(0 0 0 / 30%) 85%,
+        transparent 100%
+      );
+
+      animation: none;
+      filter: none;
+    }
   }
 }
+
+// ==========================================
+// ANIMATION DU CORNET DE GLACE
+// ==========================================
 
 @keyframes glaceFloat {
   0% {

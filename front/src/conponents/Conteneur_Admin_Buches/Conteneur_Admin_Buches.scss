@@ -1,0 +1,22 @@
+#section-buches{
+    background-color:var(  --color-background-secondary);
+    padding-bottom: 2rem;
+}
+.buches {
+  margin: 0;
+  padding: 0;
+  display: flow-root;
+
+
+  .conteneur-buches {
+    margin: 0;
+
+    .conteneur-buches-titre {
+        margin-top: 25px;
+        font-size: clamp(2rem, 5vw, 42px);
+        font-family: "playfair-display", serif;
+        color: var(--color-text-quaternary);
+        text-align: center;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.conteneur-buche {
+  align-items: center;
+  background-color: var(--color-background-secondary);
+  padding-bottom: 2rem;
+  padding-top: 2rem;
+}
+.titre-buche {
+  color: var(--color-text-quaternary);
+  font-size: clamp(2rem, 5vw, 44px);
+  margin: 0;
+  text-align: center;
+  font-family: "playfair-display", serif;
+}
+
+.conteneur-buche-presentation {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 5rem;
+  justify-content: center;
+}

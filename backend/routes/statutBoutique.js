@@ -7,7 +7,7 @@ let cacheGoogle = {
   expiration: 0,
 };
 
-const CACHE_DUREE = 15 * 60 * 1000;
+const CACHE_DUREE = 25 * 60 * 1000;
 
 const recupererStatutGoogle = async () => {
   const maintenant = Date.now();
@@ -24,17 +24,26 @@ const recupererStatutGoogle = async () => {
     {
       headers: {
         "X-Goog-Api-Key": apiKey,
-        "X-Goog-FieldMask":
-          "currentOpeningHours.openNow,currentOpeningHours.nextOpenTime,currentOpeningHours.nextCloseTime",
+"X-Goog-FieldMask":
+  "currentOpeningHours,regularOpeningHours",
       },
     },
   );
 
-  if (!response.ok) {
-    throw new Error("Erreur Google Places");
-  }
+ if (!response.ok) {
+  const erreurGoogle = await response.text();
+
+  console.error("Code erreur Google :", response.status);
+  console.error("Réponse Google Places :", erreurGoogle);
+
+  throw new Error(`Erreur Google Places : ${response.status}`);
+}
 
   const data = await response.json();
+  console.log(
+  "DONNEES GOOGLE PLACES :",
+  JSON.stringify(data, null, 2),
+);
 
   const resultat = {
     ouvert: data.currentOpeningHours?.openNow ?? false,
