@@ -346,6 +346,7 @@
   position: relative;
   box-sizing: border-box;
   padding: 1.5rem 2rem;
+  padding-bottom: 1rem;
   // border: 2px solid #185b38;
   border-radius: 18px;
   // background-color: rgba(192, 7, 7, 0.572);
@@ -473,7 +474,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 0;
+  margin-top: -0.5rem;
   margin-bottom: -0.5rem;
   gap: 1rem;
 }
