@@ -44,6 +44,8 @@ export default function Conteneur_TV_Principale_Noel() {
     );
   };
 
+const [transitionBuche, setTransitionBuche] = useState(false);
+
   const creerColonnes = (liste, nombreParColonne = 13) => {
     const colonnes = [];
 
@@ -123,13 +125,23 @@ export default function Conteneur_TV_Principale_Noel() {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndexBuche((index) => (index + 1) % buches.length);
-    }, 45000);
+ useEffect(() => {
+  let timeout;
 
-    return () => clearInterval(interval);
-  }, []);
+  const interval = setInterval(() => {
+    setTransitionBuche(true);
+
+    timeout = setTimeout(() => {
+      setIndexBuche((index) => (index + 1) % buches.length);
+      setTransitionBuche(false);
+    }, 700);
+  }, 45000);
+
+  return () => {
+    clearInterval(interval);
+    clearTimeout(timeout);
+  };
+}, []);
 
   useEffect(() => {
     let wakeLock = null;
@@ -282,7 +294,11 @@ export default function Conteneur_TV_Principale_Noel() {
           </div>
         </div>
 
-        <div className="tv-galerie-buches">
+        <div
+  className={`tv-galerie-buches ${
+    transitionBuche ? "en-transition" : ""
+  }`}
+>
           <h2>{bucheActuelle.nom}</h2>
 
           <img
@@ -298,6 +314,10 @@ export default function Conteneur_TV_Principale_Noel() {
   src={bucheActuelle.coupe}
   alt={`${bucheActuelle.nom}, coupe`}
 />
+<div className="tv-buche-prix">
+  <p>36,90 €</p>
+  <p>(environ 8/10 parts)</p>
+</div>
         </div>
 
         <div className="tv-colonne">
