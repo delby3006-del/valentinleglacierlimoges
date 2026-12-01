@@ -152,21 +152,21 @@
   box-sizing: border-box;
   gap: 2rem;
 
-  .tv-video-pere-noel {
-    position: fixed;
-    inset: 0;
-    padding-top: 0;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    pointer-events: none;
-    z-index: 10;
-    transition: opacity 0.5s ease;
-  }
+  // .tv-video-pere-noel {
+  //   position: fixed;
+  //   inset: 0;
+  //   padding-top: 0;
+  //   width: 100vw;
+  //   height: 100vh;
+  //   object-fit: cover;
+  //   pointer-events: none;
+  //   z-index: 10;
+  //   transition: opacity 0.5s ease;
+  // }
 
-  .tv-video-pere-noel.cachee {
-    opacity: 0;
-  }
+  // .tv-video-pere-noel.cachee {
+  //   opacity: 0;
+  // }
 }
 
 .tv-contenu.cremes-large {
@@ -188,7 +188,7 @@
 }
 
 .tv-page-noel .tv-colonne {
-  .tv-liste-glaces {
+  .tv-liste-glaces-noel {
     list-style: none;
     padding: 0;
     margin: 0 auto;
@@ -196,7 +196,7 @@
     max-width: 100%;
     column-fill: auto;
 
-    li {
+    li.nom-noel {
       display: block;
       font-size: 1.3rem;
       line-height: 1.2;
@@ -204,7 +204,7 @@
       break-inside: avoid;
       page-break-inside: avoid;
       white-space: nowrap;
-      color: var(--color-background);
+      color: #040e58;
     }
 
     &.colonnes-2 {
@@ -231,8 +231,10 @@
   line-height: 1;
 }
 
-.tv-nom-glace {
+.tv-nom-glace-noel {
   display: inline-block;
+  color: #040e58;
+  font-weight: 600;
 }
 
 .tv-galerie-buches {

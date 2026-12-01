@@ -54,26 +54,26 @@ export default function Conteneur_TV_Principale_Noel() {
     return colonnes;
   };
 
-  const relancerVideoPereNoel = (e) => {
-    const video = e.currentTarget;
+  // const relancerVideoPereNoel = (e) => {
+  //   const video = e.currentTarget;
 
-    video.classList.add("cachee");
+  //   video.classList.add("cachee");
 
-    setTimeout(() => {
-      if (!video.isConnected) return;
+  //   setTimeout(() => {
+  //     if (!video.isConnected) return;
 
-      video.currentTime = 0;
+  //     video.currentTime = 0;
 
-      video
-        .play()
-        .then(() => {
-          video.classList.remove("cachee");
-        })
-        .catch((error) => {
-          console.error("Erreur vidéo Père Noël :", error);
-        });
-    }, 120000);
-  };
+  //     video
+  //       .play()
+  //       .then(() => {
+  //         video.classList.remove("cachee");
+  //       })
+  //       .catch((error) => {
+  //         console.error("Erreur vidéo Père Noël :", error);
+  //       });
+  //   }, 120000);
+  // };
 
   const creerClasseAllergene = (allergene) => {
     return allergene
@@ -126,7 +126,7 @@ export default function Conteneur_TV_Principale_Noel() {
   useEffect(() => {
     const interval = setInterval(() => {
       setIndexBuche((index) => (index + 1) % buches.length);
-    }, 120000);
+    }, 45000);
 
     return () => clearInterval(interval);
   }, []);
@@ -214,14 +214,14 @@ export default function Conteneur_TV_Principale_Noel() {
           cremes.length >= 24 ? "cremes-large" : ""
         }`}
       >
-        <video
+        {/* <video
           className="tv-video-pere-noel"
           src="/images/Noel/noel.webm"
           autoPlay
           muted
-          playsInline
+          // playsInline
           onEnded={relancerVideoPereNoel}
-        />
+        /> */}
 
         <div className="tv-colonne">
           <h2>
@@ -236,8 +236,8 @@ export default function Conteneur_TV_Principale_Noel() {
                 key={`cremes-colonne-${indexColonne}`}
               >
                 {colonne.map((glace) => (
-                  <li key={glace.id_glace}>
-                    <span className="tv-nom-glace">
+                  <li className="nom-noel" key={glace.id_glace}>
+                    <span className="tv-nom-glace-noel">
                       {glace.nom_glace === "Tiramisu" ? (
                         <>
                           Tiramisu
@@ -311,7 +311,7 @@ export default function Conteneur_TV_Principale_Noel() {
               >
                 {colonne.map((glace) => (
                   <li key={glace.id_glace}>
-                    <span className="tv-nom-glace">
+                    <span className="tv-nom-glace-noel">
                       {glace.nom_glace === "Citronnelle fleur de Pois"
                         ? "Citronnelle"
                         : glace.nom_glace}
