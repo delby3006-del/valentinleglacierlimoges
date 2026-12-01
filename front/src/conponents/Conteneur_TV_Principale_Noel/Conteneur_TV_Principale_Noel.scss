@@ -1,3 +1,5 @@
+@use "sass:list";
+
 @font-face {
   font-family: "Fuzzy";
   src: url("/fonts/FuzzyBubbles-Regular.ttf") format("truetype");
@@ -45,6 +47,7 @@
   opacity: 0.6;
   pointer-events: none;
 }
+
 .tv-page-noel::after {
   content: "";
   position: absolute;
@@ -81,6 +84,7 @@
       180px 400px;
   }
 }
+
 .tv-header,
 .tv-prix,
 .tv-contenu,
@@ -246,8 +250,6 @@
   opacity: 0;
 }
 
-
-
 .tv-galerie-buches {
   flex: 0 0 clamp(140px, 16vw, 230px);
   align-self: center;
@@ -280,12 +282,108 @@
     max-height: 13vh;
     margin-top: -0.3rem;
   }
+
+  .titre-buche {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #da1717;
+    margin-top: 0.2rem;
+    text-align: center;
+  }
+
   .tv-buche-prix {
     font-size: 1.2rem;
     font-weight: 700;
     color: #da1717;
     margin-top: 0.2rem;
     text-align: center;
+  }
+}
+
+@mixin ampoules-noel($decalage, $couleurs...) {
+  $fonds: ();
+
+  @each $cote in top, bottom, left, right {
+    $position: 7px + $decalage;
+
+    @each $couleur in $couleurs {
+      @if $cote == top or $cote == bottom {
+        $ampoule: radial-gradient(
+          circle at $position 50%,
+          #fff 1px,
+          $couleur 2px,
+          $couleur 3px,
+          transparent 5px
+        );
+        $fonds: list.append(
+          $fonds,
+          $ampoule $cote left / 112px 10px repeat-x,
+          comma
+        );
+      } @else {
+        $ampoule: radial-gradient(
+          circle at 50% $position,
+          #fff 1px,
+          $couleur 2px,
+          $couleur 3px,
+          transparent 5px
+        );
+        $fonds: list.append(
+          $fonds,
+          $ampoule top $cote / 10px 112px repeat-y,
+          comma
+        );
+      }
+
+      $position: $position + 28px;
+    }
+  }
+
+  background: $fonds;
+}
+
+.tv-page-noel .tv-galerie-buches {
+  position: relative;
+  box-sizing: border-box;
+  padding: 1.5rem 2rem;
+  // border: 2px solid #185b38;
+  border-radius: 18px;
+  // background-color: rgba(192, 7, 7, 0.572);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 13px;
+    pointer-events: none;
+    animation: scintillement-buches-noel 1.2s ease-in-out infinite;
+  }
+
+  &::before {
+    @include ampoules-noel(0px, #ff3434, #00cfaf, #ff49b9, #ff9a19);
+  }
+
+  &::after {
+    @include ampoules-noel(14px, #ffd436, #a54bff, #2d9cff, #5edb34);
+    animation-delay: -0.6s;
+  }
+}
+
+@keyframes scintillement-buches-noel {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-page-noel .tv-galerie-buches::before,
+  .tv-page-noel .tv-galerie-buches::after {
+    animation: none;
   }
 }
 

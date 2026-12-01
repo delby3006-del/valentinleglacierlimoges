@@ -315,8 +315,14 @@ const [transitionBuche, setTransitionBuche] = useState(false);
   alt={`${bucheActuelle.nom}, coupe`}
 />
 <div className="tv-buche-prix">
-  <p>36,90 €</p>
-  <p>(environ 8/10 parts)</p>
+  <p>
+  <span className="titre-buche">La bûche</span>
+  <br />
+  36,90 €
+  <br />
+  (environ 8/10 parts)
+</p>
+
 </div>
         </div>
 
